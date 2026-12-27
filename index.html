@@ -1,64 +1,822 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR" class="rolagem-suave">
 <head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <link rel="stylesheet" type="text/css" href="assets/css/fontes.css"/>
-    <link rel="stylesheet" type="text/css" href="assets/css/cabecalho.css"/>
-    <link rel="stylesheet" type="text/css" href="assets/css/index.css"/>
-    <link rel="stylesheet" type="text/css" href="assets/css/rodape.css"/>
-    <link rel="icon" href="assets/image/icone.png"/>
-    <title>Meu portfólio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaiky Muniz | Engenharia de Software, Suporte de TI &amp; Segurança</title>
+    <meta name="description" content="Portfólio profissional de Kaiky Muniz. Técnico em Desenvolvimento de Sistemas e graduando no 6º semestre de Engenharia de Software com atuação em Suporte de TI, Segurança da Informação (LGPD) e Desenvolvimento Web.">
+    
+    <!-- Fontes: Inter e JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Paleta e Tipografia -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        carvao: 'var(--cor-fundo)',
+                        superficie: 'var(--cor-superficie)',
+                        borda: 'var(--cor-borda)',
+                        textoPrincipal: 'var(--cor-texto-principal)',
+                        textoSecundario: 'var(--cor-texto-secundario)',
+                        textoApagado: 'var(--cor-texto-apagado)',
+                        destaqueAzul: 'var(--cor-destaque-azul)',
+                        destaqueRubi: '#BE354B',
+                    },
+                    letterSpacing: {
+                        tighter: '-0.03em',
+                        tight: '-0.02em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --cor-fundo: #0C0E12;
+            --cor-fundo-cabecalho: rgba(12, 14, 18, 0.9);
+            --cor-superficie: #13161C;
+            --cor-borda: #222630;
+            --cor-borda-hover: rgba(156, 163, 175, 0.4);
+            --cor-texto-principal: #F3F4F6;
+            --cor-texto-secundario: #9CA3AF;
+            --cor-texto-apagado: #6B7280;
+            --cor-destaque-azul: #38BDF8;
+            --cor-fundo-botao-principal: #F3F4F6;
+            --cor-texto-botao-principal: #0C0E12;
+            --cor-hover-botao-principal: #FFFFFF;
+            --cor-ativo-seletor: rgba(34, 38, 48, 0.85);
+        }
+
+        html.tema-claro {
+            --cor-fundo: #F8FAFC;
+            --cor-fundo-cabecalho: rgba(248, 250, 252, 0.9);
+            --cor-superficie: #FFFFFF;
+            --cor-borda: #E2E8F0;
+            --cor-borda-hover: #CBD5E1;
+            --cor-texto-principal: #0F172A;
+            --cor-texto-secundario: #475569;
+            --cor-texto-apagado: #64748B;
+            --cor-destaque-azul: #0284C7;
+            --cor-fundo-botao-principal: #0F172A;
+            --cor-texto-botao-principal: #F8FAFC;
+            --cor-hover-botao-principal: #1E293B;
+            --cor-ativo-seletor: #E2E8F0;
+        }
+
+        html.rolagem-suave {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto-principal);
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .cabecalho-vidro {
+            background-color: var(--cor-fundo-cabecalho);
+            border-bottom: 1px solid var(--cor-borda);
+        }
+
+        .botao-acao-principal {
+            background-color: var(--cor-fundo-botao-principal);
+            color: var(--cor-texto-botao-principal);
+        }
+
+        .botao-acao-principal:hover {
+            background-color: var(--cor-hover-botao-principal);
+        }
+
+        .seletor-item-ativo {
+            background-color: var(--cor-ativo-seletor);
+            color: var(--cor-texto-principal);
+        }
+
+        .container-pagina {
+            max-width: 64rem;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.25rem;
+            padding-right: 1.25rem;
+        }
+
+        @media (min-width: 640px) {
+            .container-pagina {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+
+        .secao-editorial {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+            border-bottom: 1px solid var(--cor-borda);
+        }
+
+        @media (min-width: 640px) {
+            .secao-editorial {
+                padding-top: 5rem;
+                padding-bottom: 5rem;
+            }
+        }
+
+        .grade-duas-colunas {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .grade-duas-colunas {
+                grid-template-columns: repeat(12, minmax(0, 1fr));
+                gap: 3rem;
+            }
+        }
+
+        .bloco-experiencia {
+            position: relative;
+        }
+
+        .lista-competencias {
+            display: flex;
+            flex-direction: column;
+            gap: 0.625rem;
+            font-size: 0.875rem;
+            color: var(--cor-texto-secundario);
+        }
+
+        .seletor-idioma {
+            display: flex;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            border: 1px solid var(--cor-borda);
+            border-radius: 0.375rem;
+            overflow: hidden;
+            background-color: var(--cor-superficie);
+        }
+
+        .cartao-destaque {
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            background-color: var(--cor-superficie);
+            border: 1px solid var(--cor-borda);
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .cartao-destaque:hover {
+            border-color: var(--cor-borda-hover);
+        }
+
+        .link-contato-direto {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            background-color: var(--cor-superficie);
+            border: 1px solid var(--cor-borda);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: var(--cor-texto-principal);
+            transition: border-color 0.2s ease;
+        }
+
+        .link-contato-direto:hover {
+            border-color: var(--cor-destaque-azul);
+        }
+
+        @media (min-width: 640px) {
+            .link-contato-direto {
+                width: 18rem;
+            }
+        }
+    </style>
+
+    <script>
+        // Aplica o tema salvo antes da renderização para evitar oscilação visual
+        if (localStorage.getItem('temaPortfolioKaiky') === 'claro') {
+            document.documentElement.classList.add('tema-claro');
+        }
+    </script>
 </head>
-<body>
-    <header>
-        <div class="container-header">
-            <div class="logo">
-                <h1 class="site-title">Meu portfólio</h1>
-            </div>
-            <nav>
-                <button class="hamburger" aria-label="Toggle navigation">
-                    ☰
-                </button>
-                <ul class="nav-links">
-                    <li><h1 class="menu-title">Meu portfólio</h1></li>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="assets/html/projetos.html">Projetos</a></li>
-                    <li><a href="assets/html/sobre.html">Sobre mim</a></li>
-                    <li><a href="assets/html/contato.html">Contato</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-    <section class="container-section">
-        <div class="text-content">
-            <h1 class="fade-in">Olá, sou o <b class="name">Kaiky</b>, desenvolvedor <b class="name">backend</b>!</h1>
-            <h2>Seja muito bem vindo(a) ao meu portfólio!</h2>
-            <a href="assets/html/projetos.html"><button>Meus Projetos</button></a>
-            <p></p>
-        </div>
-        <img src="assets/image/kaiky.jpg" alt="Sou eu!">
-    </section>
-    <footer>
-        <div class="footer-links">
-            <a href="mailto:kaikymss@gmail.com">
-                <img class="icon" src="assets/image/icon gmail.png" alt="Gmail">
-                Kaikymss@gmail.com
-            </a>
-            <a href="https://www.linkedin.com/in/kaiky-muniz/">
-                <img class="icon" src="assets/image/linkedin.png" alt="LinkedIn">
+<body class="antialiased selection:bg-destaqueAzul/20 selection:text-destaqueAzul">
+
+    <!-- Cabeçalho Principal -->
+    <header id="cabecalho-principal" class="sticky top-0 z-40 cabecalho-vidro backdrop-blur-md">
+        <div class="container-pagina h-16 flex items-center justify-between">
+            <a href="#apresentacao" class="font-semibold text-sm sm:text-base tracking-tight text-textoPrincipal hover:opacity-80 transition-opacity">
                 Kaiky Muniz
             </a>
-            <a href="https://www.instagram.com/ykiak_m/">
-                <img class="icon" src="assets/image/instagram.png" alt="Instagram">
-                @ykiak_m
-            </a>
-            <a href="https://api.whatsapp.com/send?phone=5511932973447">
-                <img class="icon" src="assets/image/whatsapp.png" alt="WhatsApp">
-                +55 (11) 93297-3447
-            </a>
+
+            <div class="flex items-center gap-3 sm:gap-6">
+                <nav id="navegacao-desktop" class="hidden md:flex items-center gap-6 text-xs font-medium text-textoSecundario">
+                    <a href="#trajetoria-profissional" class="hover:text-textoPrincipal transition-colors" data-traducao="menu_trajetoria">Atuação</a>
+                    <a href="#formacao-academica" class="hover:text-textoPrincipal transition-colors" data-traducao="menu_formacao">Formação</a>
+                    <a href="#atuacao-tecnica" class="hover:text-textoPrincipal transition-colors" data-traducao="menu_atuacao">Competências</a>
+                    <a href="#iniciativas-projetos" class="hover:text-textoPrincipal transition-colors" data-traducao="menu_projetos">Projetos</a>
+                    <a href="#contato-rodape" class="hover:text-textoPrincipal transition-colors" data-traducao="menu_contato">Contato</a>
+                </nav>
+
+                <!-- Controles de Idioma e Tema -->
+                <div class="flex items-center gap-2">
+                    <!-- Seletor de Idioma -->
+                    <div class="seletor-idioma">
+                        <button id="botao-idioma-pt" onclick="alternarIdioma('pt')" class="px-2.5 py-1.5 seletor-item-ativo font-medium transition-colors" aria-label="Português">
+                            PT
+                        </button>
+                        <span class="text-borda select-none">|</span>
+                        <button id="botao-idioma-en" onclick="alternarIdioma('en')" class="px-2.5 py-1.5 text-textoSecundario hover:text-textoPrincipal transition-colors" aria-label="English">
+                            EN
+                        </button>
+                    </div>
+
+                    <!-- Botão Modo Claro / Escuro -->
+                    <button id="botao-alternar-tema" onclick="alternarTema()" class="p-2 rounded-md bg-superficie border border-borda text-textoSecundario hover:text-textoPrincipal hover:border-textoSecundario/50 transition-colors" aria-label="Alternar tema" title="Alternar entre modo claro e escuro">
+                        <!-- Ícone Sol (exibido no modo escuro para mudar para o claro) -->
+                        <svg id="icone-sol" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                        </svg>
+                        <!-- Ícone Lua (exibido no modo claro para mudar para o escuro) -->
+                        <svg id="icone-lua" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <button id="botao-menu-mobile" onclick="alternarMenuMobile()" class="md:hidden text-xs font-mono text-textoSecundario hover:text-textoPrincipal border border-borda bg-superficie px-2.5 py-1.5 rounded-md">
+                    MENU
+                </button>
+            </div>
         </div>
-    </footer>
-    <script src="assets/js/cabecalho.js"></script>
+
+        <!-- Menu Mobile -->
+        <nav id="navegacao-mobile" class="hidden md:hidden border-t border-borda bg-superficie px-5 py-4 space-y-3 text-sm text-textoSecundario">
+            <a href="#trajetoria-profissional" onclick="alternarMenuMobile()" class="block hover:text-textoPrincipal" data-traducao="menu_trajetoria">Atuação</a>
+            <a href="#formacao-academica" onclick="alternarMenuMobile()" class="block hover:text-textoPrincipal" data-traducao="menu_formacao">Formação</a>
+            <a href="#atuacao-tecnica" onclick="alternarMenuMobile()" class="block hover:text-textoPrincipal" data-traducao="menu_atuacao">Competências</a>
+            <a href="#iniciativas-projetos" onclick="alternarMenuMobile()" class="block hover:text-textoPrincipal" data-traducao="menu_projetos">Projetos</a>
+            <a href="#contato-rodape" onclick="alternarMenuMobile()" class="block hover:text-textoPrincipal" data-traducao="menu_contato">Contato</a>
+        </nav>
+    </header>
+
+    <main class="container-pagina">
+
+        <!-- Seção de Apresentação -->
+        <section id="apresentacao" class="py-16 sm:py-24 border-b border-borda">
+            <div class="max-w-3xl">
+                <p class="font-mono text-xs uppercase tracking-widest text-destaqueAzul mb-5" data-traducao="topo_especialidade">
+                    ENGENHARIA DE SOFTWARE &amp; TECNOLOGIA DA INFORMAÇÃO
+                </p>
+
+                <h1 class="text-3xl sm:text-5xl font-bold tracking-tighter text-textoPrincipal leading-[1.12] mb-6">
+                    Kaiky Muniz
+                    <span class="text-textoSecundario font-medium block mt-2 text-2xl sm:text-4xl tracking-tight" data-traducao="topo_titulo">
+                        Suporte de TI, Segurança da Informação e Desenvolvimento Web.
+                    </span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-textoSecundario leading-relaxed mb-9 max-w-2xl" data-traducao="topo_resumo">
+                    Técnico em Desenvolvimento de Sistemas e graduando no 6º semestre de Engenharia de Software pela UNINTER. Atuação prática unindo infraestrutura, suporte técnico, segurança da informação (LGPD) e desenvolvimento web back-end.
+                </p>
+
+                <!-- Links Principais -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="https://www.linkedin.com/in/kaiky-muniz/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-md botao-acao-principal font-medium text-xs sm:text-sm transition-colors">
+                        LinkedIn
+                    </a>
+                    <a href="https://www.kodekadev.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-md bg-superficie border border-borda hover:border-textoSecundario/60 text-textoPrincipal font-medium text-xs sm:text-sm transition-colors">
+                        Kodeka Dev ↗
+                    </a>
+                    <a href="mailto:Kaikymunizss@gmail.com" class="px-4 py-2.5 rounded-md bg-superficie border border-borda hover:border-textoSecundario/60 text-textoPrincipal font-medium text-xs sm:text-sm transition-colors">
+                        E-mail ↗
+                    </a>
+                    <a href="#contato-rodape" class="px-4 py-2.5 rounded-md text-textoSecundario hover:text-textoPrincipal font-mono text-xs sm:text-sm transition-colors" data-traducao="topo_link_contato">
+                        Contato ↓
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 01: Trajetória Profissional -->
+        <section id="trajetoria-profissional" class="secao-editorial">
+            <div class="grade-duas-colunas">
+                <div class="md:col-span-4">
+                    <span class="font-mono text-xs text-destaqueAzul block mb-2">01</span>
+                    <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-textoPrincipal" data-traducao="secao_trajetoria_titulo">
+                        Trajetória &amp; Experiência
+                    </h2>
+                    <p class="text-sm text-textoSecundario mt-2 leading-relaxed" data-traducao="secao_trajetoria_subtitulo">
+                        Vivência operacional em atendimento ao público, suporte técnico local e projetos web independentes.
+                    </p>
+                </div>
+
+                <div class="md:col-span-8">
+                    <div class="border-l border-borda pl-6 sm:pl-8 space-y-12">
+                        
+                        <!-- Prefeitura de Itaquaquecetuba -->
+                        <article class="bloco-experiencia">
+                            <span class="absolute -left-[29px] sm:-left-[37px] top-1.5 w-2 h-2 rounded-full bg-destaqueAzul"></span>
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
+                                <h3 class="text-base sm:text-lg font-semibold text-textoPrincipal" data-traducao="exp1_cargo">
+                                    Auxiliar em Gestão Pública
+                                </h3>
+                                <span class="font-mono text-xs text-destaqueAzul" data-traducao="exp1_periodo">
+                                    Atual
+                                </span>
+                            </div>
+                            <p class="text-xs font-mono text-textoSecundario mb-3">
+                                Prefeitura de Itaquaquecetuba
+                            </p>
+                            <p class="text-sm text-textoSecundario leading-relaxed" data-traducao="exp1_descricao">
+                                Procedimentos administrativos, atendimento direto ao público e suporte operacional às rotinas internas.
+                            </p>
+                        </article>
+
+                        <!-- Poupatempo -->
+                        <article class="bloco-experiencia">
+                            <span class="absolute -left-[29px] sm:-left-[37px] top-1.5 w-2 h-2 rounded-full bg-textoApagado"></span>
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
+                                <h3 class="text-base sm:text-lg font-semibold text-textoPrincipal" data-traducao="exp2_cargo">
+                                    Atendimento ao Cidadão &amp; Backup de TI
+                                </h3>
+                                <span class="font-mono text-xs text-textoApagado" data-traducao="exp2_periodo">
+                                    Anterior
+                                </span>
+                            </div>
+                            <p class="text-xs font-mono text-textoSecundario mb-3">
+                                Poupatempo
+                            </p>
+                            <p class="text-sm text-textoSecundario leading-relaxed" data-traducao="exp2_descricao">
+                                Suporte técnico local na ausência dos responsáveis técnicos, manutenção de estações de trabalho, diagnóstico de rede e estabilidade de sistemas de emissão de documentos (CIN, CNH, serviços eleitorais).
+                            </p>
+                        </article>
+
+                        <!-- Kodeka Dev / KodeKa Hacking -->
+                        <article class="bloco-experiencia">
+                            <span class="absolute -left-[29px] sm:-left-[37px] top-1.5 w-2 h-2 rounded-full bg-destaqueRubi"></span>
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
+                                <h3 class="text-base sm:text-lg font-semibold text-textoPrincipal" data-traducao="exp3_cargo">
+                                    Desenvolvedor Web &amp; Consultor de Segurança
+                                </h3>
+                                <span class="font-mono text-xs text-textoApagado" data-traducao="exp3_periodo">
+                                    Autônomo
+                                </span>
+                            </div>
+                            <p class="text-xs font-mono text-textoSecundario mb-3">
+                                Kodeka Dev / KodeKa Hacking
+                            </p>
+                            <p class="text-sm text-textoSecundario leading-relaxed" data-traducao="exp3_descricao">
+                                Desenvolvimento de sites institucionais, landing pages e sistemas web sob medida (PHP, MySQL, JavaScript), gestão de hospedagem e DNS, além de consultoria em proteção de dados e adequação à LGPD.
+                            </p>
+                        </article>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 02: Formação Acadêmica -->
+        <section id="formacao-academica" class="secao-editorial">
+            <div class="grade-duas-colunas">
+                <div class="md:col-span-4">
+                    <span class="font-mono text-xs text-destaqueAzul block mb-2">02</span>
+                    <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-textoPrincipal" data-traducao="secao_formacao_titulo">
+                        Formação Acadêmica
+                    </h2>
+                </div>
+
+                <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="cartao-destaque">
+                        <span class="font-mono text-xs text-destaqueAzul block mb-2" data-traducao="formacao1_status">
+                            6º de 8 semestres • Em andamento
+                        </span>
+                        <h3 class="text-base font-semibold text-textoPrincipal mb-1" data-traducao="formacao1_curso">
+                            Bacharelado em Engenharia de Software
+                        </h3>
+                        <p class="text-xs font-mono text-textoSecundario">UNINTER</p>
+                    </div>
+
+                    <div class="cartao-destaque">
+                        <span class="font-mono text-xs text-textoApagado block mb-2" data-traducao="formacao2_status">
+                            Formação concluída
+                        </span>
+                        <h3 class="text-base font-semibold text-textoPrincipal mb-1" data-traducao="formacao2_curso">
+                            Técnico em Desenvolvimento de Sistemas
+                        </h3>
+                        <p class="text-xs text-textoSecundario mt-2 leading-relaxed" data-traducao="formacao2_descricao">
+                            Lógica de programação, bancos de dados, arquitetura web e documentação de software.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 03: Áreas de Atuação & Stack Técnica -->
+        <section id="atuacao-tecnica" class="secao-editorial">
+            <div class="mb-10">
+                <span class="font-mono text-xs text-destaqueAzul block mb-2">03</span>
+                <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-textoPrincipal" data-traducao="secao_atuacao_titulo">
+                    Áreas de Atuação &amp; Stack Técnica
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 border border-borda rounded-lg overflow-hidden bg-superficie divide-y md:divide-y-0 md:divide-x divide-borda">
+                
+                <!-- Suporte & Infraestrutura -->
+                <div class="p-6 sm:p-7">
+                    <span class="font-mono text-xs text-destaqueAzul block mb-3">01 / INFRA</span>
+                    <h3 class="text-base font-semibold text-textoPrincipal mb-4" data-traducao="pilar1_titulo">
+                        Suporte &amp; Infraestrutura
+                    </h3>
+                    <ul class="lista-competencias">
+                        <li class="flex items-start gap-2">
+                            <span class="text-destaqueAzul font-mono text-xs mt-1">•</span>
+                            <span>Windows &amp; Linux</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-destaqueAzul font-mono text-xs mt-1">•</span>
+                            <span data-traducao="pilar1_item2">Redes de Computadores (TCP/IP, DNS, DHCP)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-destaqueAzul font-mono text-xs mt-1">•</span>
+                            <span data-traducao="pilar1_item3">Diagnóstico de Hardware e Software</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-destaqueAzul font-mono text-xs mt-1">•</span>
+                            <span data-traducao="pilar1_item4">Atendimento ao Usuário</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-destaqueAzul font-mono text-xs mt-1">•</span>
+                            <span data-traducao="pilar1_item5">Documentação Técnica</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Segurança da Informação & LGPD -->
+                <div class="p-6 sm:p-7">
+                    <span class="font-mono text-xs text-destaqueRubi block mb-3">02 / SECURITY</span>
+                    <h3 class="text-base font-semibold text-textoPrincipal mb-4" data-traducao="pilar2_titulo">
+                        Segurança da Informação &amp; LGPD
+                    </h3>
+                    <ul class="lista-competencias">
+                        <li class="flex items-start gap-2">
+                            <span class="text-destaqueRubi font-mono text-xs mt-1">•</span>
+                            <span data-traducao="pilar2_item1">Boas práticas de proteção de dados</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-destaqueRubi font-mono text-xs mt-1">•</span>
+                            <span data-traducao="pilar2_item2">Adequação à LGPD</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-destaqueRubi font-mono text-xs mt-1">•</span>
+                            <span data-traducao="pilar2_item3">Controle de acesso</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-destaqueRubi font-mono text-xs mt-1">•</span>
+                            <span data-traducao="pilar2_item4">Análise de vulnerabilidades web</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-destaqueRubi font-mono text-xs mt-1">•</span>
+                            <span data-traducao="pilar2_item5">Conceitos de Ethical Hacking (Kali Linux)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Desenvolvimento Web & Dados -->
+                <div class="p-6 sm:p-7">
+                    <span class="font-mono text-xs text-destaqueAzul block mb-3">03 / WEB &amp; DATA</span>
+                    <h3 class="text-base font-semibold text-textoPrincipal mb-4" data-traducao="pilar3_titulo">
+                        Desenvolvimento Web &amp; Dados
+                    </h3>
+                    <ul class="lista-competencias">
+                        <li class="flex items-start gap-2">
+                            <span class="text-destaqueAzul font-mono text-xs mt-1">•</span>
+                            <span>PHP (mysqli / prepared statements)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-destaqueAzul font-mono text-xs mt-1">•</span>
+                            <span>JavaScript &amp; MySQL</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-destaqueAzul font-mono text-xs mt-1">•</span>
+                            <span>HTML5, CSS3 &amp; Tailwind CSS</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-destaqueAzul font-mono text-xs mt-1">•</span>
+                            <span data-traducao="pilar3_item4">Gestão de Hospedagem e Domínios</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Seção 04: Iniciativas & Projetos -->
+        <section id="iniciativas-projetos" class="secao-editorial">
+            <div class="mb-10">
+                <span class="font-mono text-xs text-destaqueAzul block mb-2">04</span>
+                <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-textoPrincipal" data-traducao="secao_projetos_titulo">
+                    Iniciativas &amp; Projetos
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Kodeka Dev -->
+                <div class="cartao-destaque sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-4">
+                            <span class="font-mono text-xs text-destaqueAzul px-2 py-0.5 rounded bg-destaqueAzul/10 border border-destaqueAzul/20">
+                                WEB ENGINEERING
+                            </span>
+                            <a href="https://www.kodekadev.com/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-textoSecundario hover:text-textoPrincipal transition-colors">
+                                kodekadev.com ↗
+                            </a>
+                        </div>
+                        <h3 class="text-lg font-semibold text-textoPrincipal mb-3">Kodeka Dev</h3>
+                        <p class="text-sm text-textoSecundario leading-relaxed" data-traducao="projeto1_descricao">
+                            Estúdio de desenvolvimento web voltado para sites institucionais, sistemas personalizados e presença digital para empresas e profissionais liberais.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-borda flex items-center justify-between font-mono text-xs text-textoApagado">
+                        <span>PHP • MySQL • JavaScript • DNS</span>
+                        <a href="https://www.kodekadev.com/" target="_blank" rel="noopener noreferrer" class="text-textoPrincipal hover:text-destaqueAzul transition-colors" data-traducao="projeto_acessar">
+                            Acessar →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- KodeKa Hacking -->
+                <div class="cartao-destaque sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-4">
+                            <span class="font-mono text-xs text-destaqueRubi px-2 py-0.5 rounded bg-destaqueRubi/10 border border-destaqueRubi/20">
+                                INFOSEC &amp; LGPD
+                            </span>
+                            <a href="https://kaikyportfolio.site/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-textoSecundario hover:text-textoPrincipal transition-colors">
+                                kaikyportfolio.site ↗
+                            </a>
+                        </div>
+                        <h3 class="text-lg font-semibold text-textoPrincipal mb-3">KodeKa Hacking</h3>
+                        <p class="text-sm text-textoSecundario leading-relaxed" data-traducao="projeto2_descricao">
+                            Extensão dedicada à segurança da informação, conscientização digital, testes de intrusão web e adequação de pequenos negócios à LGPD.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-borda flex items-center justify-between font-mono text-xs text-textoApagado">
+                        <span>AppSec • Kali Linux • LGPD</span>
+                        <a href="https://kaikyportfolio.site/" target="_blank" rel="noopener noreferrer" class="text-destaqueRubi hover:text-textoPrincipal transition-colors" data-traducao="projeto_acessar">
+                            Acessar →
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contato & Rodapé -->
+        <footer id="contato-rodape" class="py-16 sm:py-20">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pb-14 border-b border-borda">
+                <div class="md:col-span-6">
+                    <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-textoPrincipal mb-3" data-traducao="contato_titulo">
+                        Contato
+                    </h2>
+                    <p class="text-sm text-textoSecundario leading-relaxed max-w-md" data-traducao="contato_descricao">
+                        Canais diretos para contato profissional, oportunidades na área de Tecnologia da Informação ou projetos web.
+                    </p>
+                </div>
+
+                <div class="md:col-span-6 flex flex-col sm:items-end justify-center space-y-3">
+                    <div class="w-full sm:w-80 flex items-center gap-2">
+                        <a href="mailto:Kaikymunizss@gmail.com" class="flex-1 px-4 py-3 rounded-md bg-superficie border border-borda hover:border-destaqueAzul/50 flex items-center justify-between text-sm text-textoPrincipal transition-colors">
+                            <span>E-mail</span>
+                            <span class="font-mono text-xs text-textoSecundario">Kaikymunizss@gmail.com</span>
+                        </a>
+                        <button id="botao-copiar-email" onclick="copiarEnderecoEmail()" class="px-3 py-3 rounded-md bg-superficie border border-borda hover:border-textoSecundario/60 font-mono text-xs text-textoSecundario hover:text-textoPrincipal transition-colors" title="Copiar e-mail" data-traducao="botao_copiar">
+                            Copiar
+                        </button>
+                    </div>
+                    <a href="https://www.linkedin.com/in/kaiky-muniz/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-80 px-4 py-3 rounded-md bg-superficie border border-borda hover:border-destaqueAzul/50 flex items-center justify-between text-sm text-textoPrincipal transition-colors">
+                        <span>LinkedIn</span>
+                        <span class="font-mono text-xs text-textoSecundario">/in/kaiky-muniz ↗</span>
+                    </a>
+                    <a href="https://www.kodekadev.com/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-80 px-4 py-3 rounded-md bg-superficie border border-borda hover:border-destaqueAzul/50 flex items-center justify-between text-sm text-textoPrincipal transition-colors">
+                        <span>Kodeka Dev</span>
+                        <span class="font-mono text-xs text-textoSecundario">kodekadev.com ↗</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-textoApagado">
+                <p>© 2026 Kaiky Muniz</p>
+                <p data-traducao="rodape_nota">Engenharia de Software • Suporte de TI • Segurança da Informação</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // Abre e fecha o menu de navegação em telas menores
+        function alternarMenuMobile() {
+            const menuMobile = document.getElementById('navegacao-mobile');
+            menuMobile.classList.toggle('hidden');
+        }
+
+        // Sincroniza os ícones do botão de tema conforme o modo ativo
+        function atualizarIconeTema() {
+            const modoClaroAtivo = document.documentElement.classList.contains('tema-claro');
+            const iconeSol = document.getElementById('icone-sol');
+            const iconeLua = document.getElementById('icone-lua');
+
+            if (modoClaroAtivo) {
+                iconeSol.classList.add('hidden');
+                iconeLua.classList.remove('hidden');
+            } else {
+                iconeSol.classList.remove('hidden');
+                iconeLua.classList.add('hidden');
+            }
+        }
+
+        // Alterna entre o modo escuro e o modo claro salvando a escolha
+        function alternarTema() {
+            const raizHtml = document.documentElement;
+            raizHtml.classList.toggle('tema-claro');
+
+            const modoClaroAtivo = raizHtml.classList.contains('tema-claro');
+            localStorage.setItem('temaPortfolioKaiky', modoClaroAtivo ? 'claro' : 'escuro');
+            atualizarIconeTema();
+        }
+
+        // Copia o e-mail para a área de transferência com retorno visual discreto
+        function copiarEnderecoEmail() {
+            const email = 'Kaikymunizss@gmail.com';
+            const campoTemporario = document.createElement('textarea');
+            campoTemporario.value = email;
+            document.body.appendChild(campoTemporario);
+            campoTemporario.select();
+            document.execCommand('copy');
+            document.body.removeChild(campoTemporario);
+
+            const botao = document.getElementById('botao-copiar-email');
+            const idiomaAtual = document.documentElement.lang === 'en' ? 'en' : 'pt';
+            botao.textContent = idiomaAtual === 'pt' ? 'Copiado' : 'Copied';
+            botao.classList.add('text-destaqueAzul', 'border-destaqueAzul/50');
+
+            setTimeout(() => {
+                botao.textContent = textosIdiomas[idiomaAtual].botao_copiar;
+                botao.classList.remove('text-destaqueAzul', 'border-destaqueAzul/50');
+            }, 2000);
+        }
+
+        // Dicionário de textos em Português e Inglês
+        const textosIdiomas = {
+            pt: {
+                menu_trajetoria: "Atuação",
+                menu_formacao: "Formação",
+                menu_atuacao: "Competências",
+                menu_projetos: "Projetos",
+                menu_contato: "Contato",
+                topo_especialidade: "ENGENHARIA DE SOFTWARE & TECNOLOGIA DA INFORMAÇÃO",
+                topo_titulo: "Suporte de TI, Segurança da Informação e Desenvolvimento Web.",
+                topo_resumo: "Técnico em Desenvolvimento de Sistemas e graduando no 6º semestre de Engenharia de Software pela UNINTER. Atuação prática unindo infraestrutura, suporte técnico, segurança da informação (LGPD) e desenvolvimento web back-end.",
+                topo_link_contato: "Contato ↓",
+                secao_trajetoria_titulo: "Trajetória & Experiência",
+                secao_trajetoria_subtitulo: "Vivência operacional em atendimento ao público, suporte técnico local e projetos web independentes.",
+                exp1_cargo: "Auxiliar em Gestão Pública",
+                exp1_periodo: "Atual",
+                exp1_descricao: "Procedimentos administrativos, atendimento direto ao público e suporte operacional às rotinas internas.",
+                exp2_cargo: "Atendimento ao Cidadão & Backup de TI",
+                exp2_periodo: "Anterior",
+                exp2_descricao: "Suporte técnico local na ausência dos responsáveis técnicos, manutenção de estações de trabalho, diagnóstico de rede e estabilidade de sistemas de emissão de documentos (CIN, CNH, serviços eleitorais).",
+                exp3_cargo: "Desenvolvedor Web & Consultor de Segurança",
+                exp3_periodo: "Autônomo",
+                exp3_descricao: "Desenvolvimento de sites institucionais, landing pages e sistemas web sob medida (PHP, MySQL, JavaScript), gestão de hospedagem e DNS, além de consultoria em proteção de dados e adequação à LGPD.",
+                secao_formacao_titulo: "Formação Acadêmica",
+                formacao1_status: "6º de 8 semestres • Em andamento",
+                formacao1_curso: "Bacharelado em Engenharia de Software",
+                formacao2_status: "Formação concluída",
+                formacao2_curso: "Técnico em Desenvolvimento de Sistemas",
+                formacao2_descricao: "Lógica de programação, bancos de dados, arquitetura web e documentação de software.",
+                secao_atuacao_titulo: "Áreas de Atuação & Stack Técnica",
+                pilar1_titulo: "Suporte & Infraestrutura",
+                pilar1_item2: "Redes de Computadores (TCP/IP, DNS, DHCP)",
+                pilar1_item3: "Diagnóstico de Hardware e Software",
+                pilar1_item4: "Atendimento ao Usuário",
+                pilar1_item5: "Documentação Técnica",
+                pilar2_titulo: "Segurança da Informação & LGPD",
+                pilar2_item1: "Boas práticas de proteção de dados",
+                pilar2_item2: "Adequação à LGPD",
+                pilar2_item3: "Controle de acesso",
+                pilar2_item4: "Análise de vulnerabilidades web",
+                pilar2_item5: "Conceitos de Ethical Hacking (Kali Linux)",
+                pilar3_titulo: "Desenvolvimento Web & Dados",
+                pilar3_item4: "Gestão de Hospedagem e Domínios",
+                secao_projetos_titulo: "Iniciativas & Projetos",
+                projeto1_descricao: "Estúdio de desenvolvimento web voltado para sites institucionais, sistemas personalizados e presença digital para empresas e profissionais liberais.",
+                projeto2_descricao: "Extensão dedicada à segurança da informação, conscientização digital, testes de intrusão web e adequação de pequenos negócios à LGPD.",
+                projeto_acessar: "Acessar →",
+                contato_titulo: "Contato",
+                contato_descricao: "Canais diretos para contato profissional, oportunidades na área de Tecnologia da Informação ou projetos web.",
+                botao_copiar: "Copiar",
+                rodape_nota: "Engenharia de Software • Suporte de TI • Segurança da Informação"
+            },
+            en: {
+                menu_trajetoria: "Experience",
+                menu_formacao: "Education",
+                menu_atuacao: "Stack",
+                menu_projetos: "Ventures",
+                menu_contato: "Contact",
+                topo_especialidade: "SOFTWARE ENGINEERING & INFORMATION TECHNOLOGY",
+                topo_titulo: "IT Support, Information Security, and Web Development.",
+                topo_resumo: "Systems Development Technician and 6th-semester Software Engineering undergraduate at UNINTER. Hands-on background combining IT infrastructure, technical support, information security (LGPD), and back-end web development.",
+                topo_link_contato: "Contact ↓",
+                secao_trajetoria_titulo: "Career & Experience",
+                secao_trajetoria_subtitulo: "Operational background in public service, on-site technical support, and independent web engineering.",
+                exp1_cargo: "Public Management Assistant",
+                exp1_periodo: "Current",
+                exp1_descricao: "Administrative procedures, direct public service, and operational support for internal workflows.",
+                exp2_cargo: "Citizen Service & IT Backup Technician",
+                exp2_periodo: "Previous",
+                exp2_descricao: "On-site technical support in the absence of lead specialists, workstation maintenance, network troubleshooting, and stability of official document issuance systems (ID, driver's license, electoral services).",
+                exp3_cargo: "Web Developer & Security Consultant",
+                exp3_periodo: "Freelance",
+                exp3_descricao: "Development of institutional websites, landing pages, and custom web applications (PHP, MySQL, JavaScript), hosting and DNS management, plus consulting on data protection and LGPD compliance.",
+                secao_formacao_titulo: "Academic Background",
+                formacao1_status: "6th of 8 semesters • In progress",
+                formacao1_curso: "B.Sc. in Software Engineering",
+                formacao2_status: "Completed degree",
+                formacao2_curso: "Systems Development Technician",
+                formacao2_descricao: "Programming logic, relational databases, web architecture, and software documentation.",
+                secao_atuacao_titulo: "Core Areas & Technical Stack",
+                pilar1_titulo: "Support & Infrastructure",
+                pilar1_item2: "Computer Networks (TCP/IP, DNS, DHCP)",
+                pilar1_item3: "Hardware & Software Diagnostics",
+                pilar1_item4: "End-User Support",
+                pilar1_item5: "Technical Documentation",
+                pilar2_titulo: "Information Security & LGPD",
+                pilar2_item1: "Data protection best practices",
+                pilar2_item2: "LGPD regulatory compliance",
+                pilar2_item3: "Access control management",
+                pilar2_item4: "Web vulnerability assessment",
+                pilar2_item5: "Ethical Hacking fundamentals (Kali Linux)",
+                pilar3_titulo: "Web Development & Data",
+                pilar3_item4: "Web Hosting & Domain Management",
+                secao_projetos_titulo: "Initiatives & Ventures",
+                projeto1_descricao: "Web development studio focused on institutional websites, custom web systems, and digital presence for businesses and independent professionals.",
+                projeto2_descricao: "Initiative dedicated to information security, digital awareness, web penetration testing, and LGPD compliance for small businesses.",
+                projeto_acessar: "Visit →",
+                contato_titulo: "Contact",
+                contato_descricao: "Direct channels for professional inquiries, Information Technology opportunities, or web projects.",
+                botao_copiar: "Copy",
+                rodape_nota: "Software Engineering • IT Support • Information Security"
+            }
+        };
+
+        // Alterna o idioma da página entre Português e Inglês
+        function alternarIdioma(idiomaSelecionado) {
+            document.documentElement.lang = idiomaSelecionado === 'pt' ? 'pt-BR' : 'en';
+
+            const botaoPt = document.getElementById('botao-idioma-pt');
+            const botaoEn = document.getElementById('botao-idioma-en');
+
+            if (idiomaSelecionado === 'pt') {
+                botaoPt.classList.add('seletor-item-ativo', 'font-medium');
+                botaoPt.classList.remove('text-textoSecundario');
+                botaoEn.classList.remove('seletor-item-ativo', 'font-medium');
+                botaoEn.classList.add('text-textoSecundario');
+            } else {
+                botaoEn.classList.add('seletor-item-ativo', 'font-medium');
+                botaoEn.classList.remove('text-textoSecundario');
+                botaoPt.classList.remove('seletor-item-ativo', 'font-medium');
+                botaoPt.classList.add('text-textoSecundario');
+            }
+
+            const elementosTraduziveis = document.querySelectorAll('[data-traducao]');
+            elementosTraduziveis.forEach(elemento => {
+                const chave = elemento.getAttribute('data-traducao');
+                if (textosIdiomas[idiomaSelecionado][chave]) {
+                    elemento.textContent = textosIdiomas[idiomaSelecionado][chave];
+                }
+            });
+        }
+
+        // Garante que o ícone inicial reflita o tema carregado
+        atualizarIconeTema();
+    </script>
 </body>
 </html>
